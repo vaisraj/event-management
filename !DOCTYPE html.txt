@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gather – Event Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5fb;--surf:#fff;--ink:#1d1633;--mute:#5f587a;--line:#e1dcef;--pri:#5b3fd1;--onpri:#fff;--acc:#3ddbb0;--err:#c8321f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f26;--surf:#211938;--ink:#f1edff;--mute:#a79fc7;--line:#372d57;--pri:#8f78ff;--onpri:#150f26;--err:#ff8a78}}
+:root[data-theme="dark"]{--bg:#150f26;--surf:#211938;--ink:#f1edff;--mute:#a79fc7;--line:#372d57;--pri:#8f78ff;--onpri:#150f26;--err:#ff8a78}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 1.4rem "Bricolage Grotesque",sans-serif}.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--acc);margin-right:6px}
+nav a{color:var(--mute);text-decoration:none;margin-left:20px}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:36px 0 64px;align-items:start}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--mute);max-width:44ch;margin:18px 0 0}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:0 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+button.go{width:100%;padding:12px;border:0;border-radius:8px;background:var(--pri);color:var(--onpri);font:700 1rem "DM Sans",sans-serif;cursor:pointer}
+.list{margin-top:18px;display:grid;gap:10px}
+.ev{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.ev b{display:block}.ev small{color:var(--mute)}
+.ev button{background:none;border:0;color:var(--err);cursor:pointer;font:inherit}
+.tot{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-weight:500}
+.empty{color:var(--mute);margin:18px 0 0}
+section.s{padding:56px 0;border-top:1px solid var(--line)}
+section.s h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid h3{font-size:1.2rem;margin-bottom:6px}.grid p{margin:0;color:var(--mute)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.msg{margin-top:12px;color:var(--pri);font-weight:500;min-height:1.5em}
+footer{padding:28px 0;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.contact,.grid{grid-template-columns:1fr}nav a{margin-left:12px}}
+</style></head><body>
+<div class="wrap">
+<nav><div class="logo"><i></i>Gather</div><div><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<div><h1>Plan the whole event in one place.</h1>
+<p>Gather handles venues, vendors, guest lists and budgets for weddings, conferences and parties. Try the planner to sketch your next event.</p></div>
+<div class="panel" id="planner">
+<form id="f" onsubmit="return false">
+<div class="row"><div><label for="n">Event name</label><input id="n" placeholder="Anita’s wedding" required></div>
+<div><label for="d">Date</label><input id="d" type="date" required></div></div>
+<div class="row"><div><label for="t">Type</label><select id="t"><option>Wedding</option><option>Conference</option><option>Birthday</option><option>Corporate</option></select></div>
+<div><label for="g">Guests</label><input id="g" type="number" min="1" value="50"></div></div>
+<div style="margin-bottom:12px"><label for="b">Budget (₹)</label><input id="b" type="number" min="0" value="100000"></div>
+<button class="go" id="add">Add event</button></form>
+<div class="list" id="list"></div><div id="tot"></div></div>
+</header></div>
+<div class="wrap"><section class="s" id="services"><h2>What we take care of</h2>
+<div class="grid">
+<div><h3>Venues and vendors</h3><p>Shortlist venues, caterers and decorators, then compare quotes side by side.</p></div>
+<div><h3>Guest lists</h3><p>Track invites, replies and dietary needs without spreadsheets.</p></div>
+<div><h3>Budgets and schedules</h3><p>See what you have spent, what is left and who is due on the day.</p></div>
+</div></section>
+<section class="s contact" id="contact"><div><h2>Tell us about your event</h2><p style="color:var(--mute);margin:0">Share the basics and we will reply within one working day.</p></div>
+<form class="panel" id="c" onsubmit="return false">
+<div style="margin-bottom:12px"><label for="cn">Your name</label><input id="cn" required></div>
+<div style="margin-bottom:12px"><label for="ce">Email</label><input id="ce" type="email" required></div>
+<button class="go" id="send">Send request</button><div class="msg" role="status" id="m"></div></form></section>
+<footer>© 2026 Gather Event Management</footer></div>
+<script>
+var K="gather-events",ev=[];
+try{ev=JSON.parse(localStorage.getItem(K))||[]}catch(e){ev=[]}
+var $=function(i){return document.getElementById(i)};
+function save(){try{localStorage.setItem(K,JSON.stringify(ev))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var l=$("list");
+ if(!ev.length){l.innerHTML='<p class="empty">No events yet. Add your first event above.</p>';$("tot").innerHTML="";return}
+ ev.sort(function(a,b){return a.d<b.d?-1:1});
+ l.innerHTML=ev.map(function(e,i){return '<div class="ev"><div><b>'+esc(e.n)+'</b><small>'+esc(e.t)+' · '+e.d+' · '+e.g+' guests · ₹'+Number(e.b).toLocaleString("en-IN")+'</small></div><button data-i="'+i+'" aria-label="Remove '+esc(e.n)+'">Remove</button></div>'}).join("");
+ var s=ev.reduce(function(a,e){return a+Number(e.b)},0);
+ $("tot").innerHTML='<div class="tot"><span>'+ev.length+' event'+(ev.length>1?'s':'')+'</span><span>₹'+s.toLocaleString("en-IN")+' total budget</span></div>';
+}
+$("add").onclick=function(){
+ if(!$("n").value.trim()||!$("d").value){$("f").reportValidity();return}
+ ev.push({n:$("n").value.trim(),d:$("d").value,t:$("t").value,g:$("g").value||0,b:$("b").value||0});
+ save();render();$("n").value="";
+};
+$("list").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null){ev.splice(+i,1);save();render()}};
+$("send").onclick=function(){
+ if(!$("c").reportValidity())return;
+ $("m").textContent="Request sent. We will email "+$("ce").value+" soon.";$("c").reset();
+};
+render();
+</script></body></html>
